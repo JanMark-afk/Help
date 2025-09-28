@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LTO Application Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .header h2 {
+            color: #2c5aa0;
+            margin: 5px 0;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            font-size: 12px;
+        }
+
+        td, th {
+            border: 1px solid #000;
+            padding: 6px;
+            vertical-align: top;
+        }
+
+        th {
+            background-color: #4a90e2;
+            color: white;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .blue-header {
+            background-color: #4a90e2;
+            color: white;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        input[type="text"], input[type="date"] {
+            width: 100%;
+            box-sizing: border-box;
+            border: none;
+            background: transparent;
+            font-size: 11px;
+            padding: 2px;
+        }
+
+        input[type="radio"], input[type="checkbox"] {
+            margin: 2px 4px 2px 0;
+            transform: scale(1.1);
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        .small {
+            font-size: 10px;
+        }
+
+        .img-placeholder {
+            width: 80px;
+            height: 50px;
+            background-color: #e0e0e0;
+            display: block;
+            margin: 0 auto;
+            text-align: center;
+            line-height: 50px;
+            font-size: 10px;
+            color: #666;
+        }
+
+        .download-btn {
+            background-color: #4a90e2;
+            color: white;
+            font-size: 18px;
+            padding: 15px 30px;
+            margin: 20px auto;
+            display: block;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .download-btn:hover {
+            background-color: #357abd;
+        }
+
+        .signature-box {
+            height: 40px;
+            border: 1px solid #ccc;
+            margin-top: 5px;
+        }
+
+        .instructions {
+            font-size: 10px;
+            padding: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h2>REPUBLIC OF THE PHILIPPINES</h2>
+            <h2>DEPARTMENT OF TRANSPORTATION</h2>
+            <h2>LAND TRANSPORTATION OFFICE</h2>
+        </div>
+
+        <form id="ltoForm">
+            <table>
+                <!-- Header Row -->
+                <tr>
+                    <td colspan="8" class="blue-header">
+                        APPLICATION FOR<br>
+                        STUDENT DRIVER'S PERMIT / DRIVER'S LICENSE / CONDUCTOR'S LICENSE (APL)
+                    </td>
+                </tr>
+
+                <!-- Instructions -->
+                <tr>
+                    <td class="blue-header">INSTRUCTIONS</td>
+                    <td colspan="7" class="instructions">
+                        1. ACCOMPLISH THE FORM COMPLETELY<br>
+                        2. PRINT DATA LEGIBLY IN CAPITAL LETTERS<br>
+                        3. SUBMIT THIS FORM TO THE CSR/EVALUATOR TOGETHER WITH THE REQUIRED SUPPORTING DOCUMENTS
+                    </td>
+                </tr>
+
+                <!-- Name -->
+                <tr>
+                    <td colspan="8" class="blue-header">NAME (Family Name, First Name, Middle Name)</td>
+                </tr>
+                <tr>
+                    <td colspan="8"><input type="text" id="name" name="name" placeholder="Enter full name here"></td>
+                </tr>
+
+                <!-- Address and Contact Info -->
+                <tr>
+                    <td colspan="5">PRESENT ADDRESS (No., Street, City/Municipality, Province)
+                        <br><input type="text" id="address" name="address" placeholder="Enter complete address">
+                    </td>
+                    <td>TEL.NO. / CP NO.
+                        <br><input type="text" id="phone" name="phone" placeholder="Contact number">
+                    </td>
+                    <td colspan="2">TIN
+                        <br><input type="text" id="tin" name="tin" placeholder="Tax ID Number">
+                    </td>
+                </tr>
+
+                <!-- Personal Information -->
+                <tr>
+                    <td>Nationality
+                        <br><input type="text" id="nationality" name="nationality" placeholder="Nationality">
+                    </td>
+                    <td>Sex
+                        <br><input type="text" id="sex" name="sex" placeholder="M/F">
+                    </td>
+                    <td>Birth Date
+                        <br><input type="date" id="birthdate" name="birthdate">
+                    </td>
+                    <td>Height (cm)
+                        <br><input type="text" id="height" name="height" placeholder="Height">
+                    </td>
+                    <td>Weight (kg)
+                        <br><input type="text" id="weight" name="weight" placeholder="Weight">
+                    </td>
+                    <td colspan="3">License No.
+                        <br><input type="text" id="licenseNo" name="licenseNo" placeholder="If renewal/conversion">
+                    </td>
+                </tr>
+
+                <!-- Civil Status and Birthplace -->
+                <tr>
+                    <td colspan="4" class="blue-header">Civil Status</td>
+                    <td colspan="4">BIRTHPLACE (City, Municipality, Province)
+                        <br><input type="text" id="birthplace" name="birthplace" placeholder="Place of birth">
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <input type="radio" id="single" name="civilStatus" value="single">
+                        <label for="single">Single</label>
+                    </td>
+                    <td>
+                        <input type="radio" id="married" name="civilStatus" value="married">
+                        <label for="married">Married</label>
+                    </td>
+                    <td>
+                        <input type="radio" id="widowed" name="civilStatus" value="widowed">
+                        <label for="widowed">Widowed</label>
+                    </td>
+                    <td>
+                        <input type="radio" id="separated" name="civilStatus" value="separated">
+                        <label for="separated">Separated</label>
+                    </td>
+                    <td colspan="4">FATHER'S NAME (Family Name, First Name, Middle Name)
+                        <br><input type="text" id="father" name="father" placeholder="Father's full name">
+                    </td>
+                </tr>
+
+                <!-- License Classification and Family Info -->
+                <tr>
+                    <td class="blue-header center">LICENSE<br>CLASSIFICATION<br>APPLIED FOR</td>
+                    <td colspan="2" class="blue-header center">TRAINING/SCHOOL</td>
+                    <td class="blue-header center">EDUCATION</td>
+                    <td colspan="4">MOTHER'S NAME (Family Name, First Name, Middle Name)
+                        <br><input type="text" id="mother" name="mother" placeholder="Mother's full name">
+                    </td>
+                </tr>
+                <tr>
+                    <td rowspan="2">
+                        <input type="radio" id="studentPermit" name="licenseType" value="studentPermit"> Student Driver's Permit<br>
+                        <input type="radio" id="driversLicense" name="licenseType" value="driversLicense"> Driver's License<br>
+                        <input type="radio" id="conductorsLicense" name="licenseType" value="conductorsLicense"> Conductor's License
+                    </td>
+                    <td colspan="2" rowspan="2">
+                        <input type="radio" id="drivingSchool" name="training" value="drivingSchool"> Driving School
+                        <br><input type="text" id="schoolName" name="schoolName" placeholder="School name">
+                        <br><br>
+                        <input type="radio" id="privateLicensed" name="training" value="privateLicensed"> Private Licensed Person
+                        <br><input type="text" id="instructorName" name="instructorName" placeholder="Instructor name">
+                        <br><br>
+                        <input type="radio" id="tesda" name="training" value="tesda"> TESDA
+                        <br><input type="text" id="tesdaInstructor" name="tesdaInstructor" placeholder="TESDA instructor">
+                    </td>
+                    <td rowspan="2">
+                        <input type="radio" id="postGrad" name="education" value="postGrad"> Post Graduate<br>
+                        <input type="radio" id="college" name="education" value="college"> College<br>
+                        <input type="radio" id="highSchool" name="education" value="highSchool"> High School<br>
+                        <input type="radio" id="elementary" name="education" value="elementary"> Elementary
+                    </td>
+                    <td colspan="4">SPOUSE'S NAME (Family Name, First Name, Middle Name)
+                        <br><input type="text" id="spouse" name="spouse" placeholder="Spouse's full name">
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="4">EMPLOYER'S BUSINESS NAME
+                        <br><input type="text" id="employerName" name="employerName" placeholder="Company/Business name">
+                    </td>
+                </tr>
+                <tr>
+                    <td>Blood Type
+                        <br><input type="text" id="bloodType" name="bloodType" placeholder="A, B, AB, O">
+                    </td>
+                    <td>Eye Color
+                        <br><input type="text" id="eyeColor" name="eyeColor" placeholder="Eye color">
+                    </td>
+                    <td>Organ Donor
+                        <br><input type="radio" id="donorYes" name="organDonor" value="yes"> Yes
+                        <br><input type="radio" id="donorNo" name="organDonor" value="no"> No
+                    </td>
+                    <td colspan="4">EMERGENCY CONTACT PERSON
+                        <br><input type="text" id="emergencyContact" name="emergencyContact" placeholder="Emergency contact name">
+                    </td>
+                </tr>
+
+                <!-- Organ Donation Details -->
+                <tr>
+                    <td colspan="4">Organ Donation (Select organs if applicable)
+                        <br>
+                        <input type="checkbox" id="allOrgans" name="organs" value="all"> All
+                        <input type="checkbox" id="heart" name="organs" value="heart"> Heart
+                        <input type="checkbox" id="eyes" name="organs" value="eyes"> Eyes
+                        <input type="checkbox" id="liver" name="organs" value="liver"> Liver
+                        <br>
+                        <input type="checkbox" id="kidney" name="organs" value="kidney"> Kidney
+                        <input type="checkbox" id="cornea" name="organs" value="cornea"> Cornea
+                        <input type="checkbox" id="pancreas" name="organs" value="pancreas"> Pancreas
+                        <input type="checkbox" id="lungs" name="organs" value="lungs"> Lungs
+                    </td>
+                    <td colspan="2">EMERGENCY CONTACT ADDRESS
+                        <br><input type="text" id="emergencyAddress" name="emergencyAddress" placeholder="Emergency contact address">
+                    </td>
+                    <td colspan="2">EMERGENCY CONTACT NO.
+                        <br><input type="text" id="emergencyPhone" name="emergencyPhone" placeholder="Emergency contact number">
+                    </td>
+                </tr>
+
+                <!-- Type of Application -->
+                <tr>
+                    <td colspan="8" class="blue-header">TYPE OF APPLICATION (TOA)</td>
+                </tr>
+                <tr>
+                    <td colspan="8">
+                        <input type="radio" id="new" name="applicationType" value="new"> A. New
+                        <input type="radio" id="renewal" name="applicationType" value="renewal"> B. Renewal
+                        <input type="radio" id="conversion" name="applicationType" value="conversion"> C. Conversion of Foreign DL
+                        <input type="radio" id="additional" name="applicationType" value="additional"> D. Additional Code/Category
+                        <br>
+                        <input type="radio" id="classification" name="applicationType" value="classification"> E. Change of DL Classification
+                        <input type="radio" id="expired" name="applicationType" value="expired"> F. Expired DL with Valid FDL
+                        <input type="radio" id="duplicate" name="applicationType" value="duplicate"> G. Duplicate
+                        <br>
+                        <input type="radio" id="dropping" name="applicationType" value="dropping"> H. Dropping of Category
+                        <input type="radio" id="enhancement" name="applicationType" value="enhancement"> J. Enhancement of DL
+                        <input type="radio" id="revision" name="applicationType" value="revision"> I. Revision of Records
+                    </td>
+                </tr>
+
+                <!-- Vehicle Categories Header -->
+                <tr>
+                    <th>EXISTING</th>
+                    <th>APPLIED FOR</th>
+                    <th>VEHICLE CATEGORY</th>
+                    <th>DESCRIPTION</th>
+                    <th>IMAGE</th>
+                    <th>NON PRO</th>
+                    <th>PRO</th>
+                    <th>CLUTCH TYPE</th>
+                </tr>
+
+                <!-- Vehicle Categories -->
+                <tr>
+                    <td class="center"><input type="checkbox" name="existingA" value="A"></td>
+                    <td class="center"><input type="checkbox" name="appliedA" value="A"></td>
+                    <td><strong>A - MOTORCYCLE</strong></td>
+                    <td class="small">L1 Two wheels ≤50kph<br>L2 Three wheels ≤50kph<br>L3 Two wheels >50kph</td>
+                    <td class="center"><div class="img-placeholder">Motorcycle</div></td>
+                    <td class="center"><input type="radio" name="svA" value="nonpro"></td>
+                    <td class="center"><input type="radio" name="svA" value="pro"></td>
+                    <td class="center">
+                        <input type="radio" name="clutchA" value="AT"> AT
+                        <input type="radio" name="clutchA" value="MT"> MT
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="center"><input type="checkbox" name="existingA1" value="A1"></td>
+                    <td class="center"><input type="checkbox" name="appliedA1" value="A1"></td>
+                    <td><strong>A1 - TRICYCLE</strong></td>
+                    <td class="small">L4 Side car >50kph<br>L5 3 wheels >50kph<br>L6-L7 4 wheels</td>
+                    <td class="center"><div class="img-placeholder">Tricycle</div></td>
+                    <td class="center"><input type="radio" name="svA1" value="nonpro"></td>
+                    <td class="center"><input type="radio" name="svA1" value="pro"></td>
+                    <td class="center">
+                        <input type="radio" name="clutchA1" value="AT"> AT
+                        <input type="radio" name="clutchA1" value="MT"> MT
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="center"><input type="checkbox" name="existingB" value="B"></td>
+                    <td class="center"><input type="checkbox" name="appliedB" value="B"></td>
+                    <td><strong>B - M1 CARS</strong></td>
+                    <td class="small">Passengers ≤8 seats + driver<br>GVW ≤5000kg</td>
+                    <td class="center"><div class="img-placeholder">Car</div></td>
+                    <td class="center"><input type="radio" name="svB" value="nonpro"></td>
+                    <td class="center"><input type="radio" name="svB" value="pro"></td>
+                    <td class="center">
+                        <input type="radio" name="clutchB" value="AT"> AT
+                        <input type="radio" name="clutchB" value="MT"> MT
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="center"><input type="checkbox" name="existingB1" value="B1"></td>
+                    <td class="center"><input type="checkbox" name="appliedB1" value="B1"></td>
+                    <td><strong>B1 - M2 VANS</strong></td>
+                    <td class="small">Passengers >8 seats + driver<br>GVW ≤5000kg</td>
+                    <td class="center"><div class="img-placeholder">Van</div></td>
+                    <td class="center"><input type="radio" name="svB1" value="nonpro"></td>
+                    <td class="center"><input type="radio" name="svB1" value="pro"></td>
+                    <td class="center">
+                        <input type="radio" name="clutchB1" value="AT"> AT
+                        <input type="radio" name="clutchB1" value="MT"> MT
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="center"><input type="checkbox" name="existingB2" value="B2"></td>
+                    <td class="center"><input type="checkbox" name="appliedB2" value="B2"></td>
+                    <td><strong>B2 - LIGHT COMMERCIAL</strong></td>
+                    <td class="small">N1 Goods GVW ≤3500kg</td>
+                    <td class="center"><div class="img-placeholder">Pickup</div></td>
+                    <td class="center"><input type="radio" name="svB2" value="nonpro"></td>
+                    <td class="center"><input type="radio" name="svB2" value="pro"></td>
+                    <td class="center">
+                        <input type="radio" name="clutchB2" value="AT"> AT
+                        <input type="radio" name="clutchB2" value="MT"> MT
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="center"><input type="checkbox" name="existingC" value="C"></td>
+                    <td class="center"><input type="checkbox" name="appliedC" value="C"></td>
+                    <td><strong>C - HEAVY COMMERCIAL</strong></td>
+                    <td class="small">N2-N3 Goods<br>>3500kg GVW</td>
+                    <td class="center"><div class="img-placeholder">Truck</div></td>
+                    <td class="center"><input type="radio" name="svC" value="nonpro"></td>
+                    <td class="center"><input type="radio" name="svC" value="pro"></td>
+                    <td class="center">
+                        <input type="radio" name="clutchC" value="AT"> AT
+                        <input type="radio" name="clutchC" value="MT"> MT
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="center"><input type="checkbox" name="existingD" value="D"></td>
+                    <td class="center"><input type="checkbox" name="appliedD" value="D"></td>
+                    <td><strong>D - BUSES & COACHES</strong></td>
+                    <td class="small">M3 Passengers >8 seats<br>GVW >5000kg</td>
+                    <td class="center"><div class="img-placeholder">Bus</div></td>
+                    <td class="center"><input type="radio" name="svD" value="nonpro"></td>
+                    <td class="center"><input type="radio" name="svD" value="pro"></td>
+                    <td class="center">
+                        <input type="radio" name="clutchD" value="AT"> AT
+                        <input type="radio" name="clutchD" value="MT"> MT
+                    </td>
+                </tr>
+
+                <!-- Conditions -->
+                <tr>
+                    <td colspan="8" class="blue-header">DRIVING CONDITIONS</td>
+                </tr>
+                <tr>
+                    <td colspan="8">
+                        <input type="checkbox" name="condition1"> 1. Wear Corrective Lenses
+                        <input type="checkbox" name="condition2"> 2. Drive Only with Special Equipment
+                        <input type="checkbox" name="condition3"> 3. Drive Customized Motor Vehicle Only
+                        <br>
+                        <input type="checkbox" name="condition4"> 4. Daylight Driving Only
+                        <input type="checkbox" name="condition5"> 5. Hearing Aid Required
+                    </td>
+                </tr>
+
+                <!-- Final Section -->
+                <tr>
+                    <td colspan="2">PREVIOUS NAME (if different)
+                        <br><input type="text" id="previousName" name="previousName" placeholder="Previous name if changed">
+                    </td>
+                    <td colspan="3">
+                        <strong>APPLICANT'S CERTIFICATION</strong><br>
+                        <small>I certify under penalty of perjury that the information given is true and correct.</small>
+                        <div class="signature-box"></div>
+                        <small>PRINTED NAME AND SIGNATURE</small>
+                    </td>
+                    <td colspan="3">
+                        <strong>FOR LTO USE ONLY</strong><br>
+                        <small>I have carefully evaluated this application including supporting documents.</small>
+                        <div class="signature-box"></div>
+                        <small>EVALUATOR NAME AND SIGNATURE</small>
+                    </td>
+                </tr>
+
+                <!-- Date Fields -->
+                <tr>
+                    <td colspan="2">AGENCY CODE
+                        <br><input type="text" id="agencyCode" name="agencyCode" placeholder="Agency code">
+                    </td>
+                    <td colspan="2">ISSUE DATE
+                        <br><input type="date" id="issueDate" name="issueDate">
+                    </td>
+                    <td colspan="2">EXPIRY DATE
+                        <br><input type="date" id="expiryDate" name="expiryDate">
+                    </td>
+                    <td colspan="2">LICENSE FEE
+                        <br><input type="text" id="licenseFee" name="licenseFee" placeholder="Amount paid">
+                    </td>
+                </tr>
+            </table>
+        </form>
+
+        <button class="download-btn" onclick="printForm()">Print</button>
+    </div>
+
+    <script>
+        function printForm() {
+            // Get form data
+            const formData = new FormData(document.getElementById('ltoForm'));
+            const data = {};
+            
+            // Get all input values
+            for (let [key, value] of formData.entries()) {
+                if (data[key]) {
+                    if (Array.isArray(data[key])) {
+                        data[key].push(value);
+                    } else {
+                        data[key] = [data[key], value];
+                    }
+                } else {
+                    data[key] = value;
+                }
+            }
+
+            // Get additional text input values that might not be in FormData
+            const textInputs = document.querySelectorAll('input[type="text"], input[type="date"]');
+            textInputs.forEach(input => {
+                if (input.value) {
+                    data[input.name || input.id] = input.value;
+                }
+            });
+
+            // Get checked radio buttons
+            const radioButtons = document.querySelectorAll('input[type="radio"]:checked');
+            radioButtons.forEach(radio => {
+                data[radio.name] = radio.value;
+            });
+
+            // Get checked checkboxes
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]:checked');
+            const checkboxData = {};
+            checkboxes.forEach(checkbox => {
+                const name = checkbox.name;
+                if (!checkboxData[name]) {
+                    checkboxData[name] = [];
+                }
+                checkboxData[name].push(checkbox.value || checkbox.id);
+            });
+
+            // Helper function to generate vehicle categories HTML
+            function generateVehicleCategories(data, checkboxData) {
+                const categories = [
+                    { name: 'A - MOTORCYCLE', existing: 'existingA', applied: 'appliedA', sv: 'svA', clutch: 'clutchA' },
+                    { name: 'A1 - TRICYCLE', existing: 'existingA1', applied: 'appliedA1', sv: 'svA1', clutch: 'clutchA1' },
+                    { name: 'B - M1 CARS', existing: 'existingB', applied: 'appliedB', sv: 'svB', clutch: 'clutchB' },
+                    { name: 'B1 - M2 VANS', existing: 'existingB1', applied: 'appliedB1', sv: 'svB1', clutch: 'clutchB1' },
+                    { name: 'B2 - LIGHT COMMERCIAL', existing: 'existingB2', applied: 'appliedB2', sv: 'svB2', clutch: 'clutchB2' },
+                    { name: 'C - HEAVY COMMERCIAL', existing: 'existingC', applied: 'appliedC', sv: 'svC', clutch: 'clutchC' },
+                    { name: 'D - BUSES & COACHES', existing: 'existingD', applied: 'appliedD', sv: 'svD', clutch: 'clutchD' }
+                ];
+
+                let html = '';
+                categories.forEach(cat => {
+                    const hasData = checkboxData[cat.existing] || checkboxData[cat.applied] || data[cat.sv] || data[cat.clutch];
+                    if (hasData) {
+                        html += '<div class="field">';
+                        html += '<div class="field-label">' + cat.name + ':</div>';
+                        html += '<div class="field-value">';
+                        if (checkboxData[cat.existing]) html += 'Existing ✓ ';
+                        if (checkboxData[cat.applied]) html += 'Applied ✓ ';
+                        if (data[cat.sv]) html += data[cat.sv].toUpperCase() + ' ';
+                        if (data[cat.clutch]) html += data[cat.clutch].toUpperCase() + ' ';
+                        html += '</div>';
+                        html += '</div>';
+                    }
+                });
+                return html || '<p>No vehicle categories selected</p>';
+            }
+
+            // Generate vehicle categories HTML before creating template
+            const vehicleCategoriesHTML = generateVehicleCategories(data, checkboxData);
+
+            // Create print content
+            const printWindow = window.open('', '_blank');
+
+const printContent = `
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <title>LTO Application Form - Print Preview</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                margin: 20px;
+                color: #333;
+            }
+            .header {
+                text-align: center;
+                margin-bottom: 30px;
+                border-bottom: 2px solid #4a90e2;
+                padding-bottom: 15px;
+            }
+            .header h1 {
+                color: #2c5aa0;
+                margin: 5px 0;
+                font-size: 18px;
+            }
+            .section {
+                margin-bottom: 25px;
+                border: 1px solid #ddd;
+                padding: 15px;
+                border-radius: 5px;
+            }
+            .section h3 {
+                background-color: #4a90e2;
+                color: white;
+                padding: 8px 12px;
+                margin: -15px -15px 15px -15px;
+                border-radius: 5px 5px 0 0;
+                font-size: 14px;
+            }
+            .field {
+                margin-bottom: 8px;
+                display: flex;
+                align-items: center;
+            }
+            .field-label {
+                font-weight: bold;
+                min-width: 200px;
+                color: #555;
+            }
+            .field-value {
+                color: #000;
+                border-bottom: 1px solid #ccc;
+                padding: 2px 5px;
+                flex-grow: 1;
+            }
+            .checkbox-list {
+                margin-left: 200px;
+            }
+            .checkbox-item {
+                margin-right: 15px;
+                display: inline-block;
+            }
+            @media print {
+                body { margin: 0; }
+                .section { break-inside: avoid; }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="header">
+            <h1>REPUBLIC OF THE PHILIPPINES</h1>
+            <h1>DEPARTMENT OF TRANSPORTATION</h1>
+            <h1>LAND TRANSPORTATION OFFICE</h1>
+            <p><strong>APPLICATION FOR STUDENT DRIVER'S PERMIT / DRIVER'S LICENSE / CONDUCTOR'S LICENSE</strong></p>
+        </div>
+
+        <div class="section">
+            <h3>PERSONAL INFORMATION</h3>
+            <div class="field">
+                <div class="field-label">Full Name:</div>
+                <div class="field-value">${data.name || ''}</div>
+            </div>
+            <div class="field">
+                <div class="field-label">Present Address:</div>
+                <div class="field-value">${data.address || ''}</div>
+            </div>
+            <div class="field">
+                <div class="field-label">Contact Number:</div>
+                <div class="field-value">${data.phone || ''}</div>
+            </div>
+            <div class="field">
+                <div class="field-label">TIN:</div>
+                <div class="field-value">${data.tin || ''}</div>
+            </div>
+            <div class="field">
+                <div class="field-label">Nationality:</div>
+                <div class="field-value">${data.nationality || ''}</div>
+            </div>
+            <div class="field">
+                <div class="field-label">Sex:</div>
+                <div class="field-value">${data.sex || ''}</div>
+            </div>
+            <div class="field">
+                <div class="field-label">Birth Date:</div>
+                <div class="field-value">${data.birthdate || ''}</div>
+            </div>
+            <div class="field">
+                <div class="field-label">Height (cm):</div>
+                <div class="field-value">${data.height || ''}</div>
+            </div>
+            <div class="field">
+                <div class="field-label">Weight (kg):</div>
+                <div class="field-value">${data.weight || ''}</div>
+            </div>
+            <div class="field">
+                <div class="field-label">Blood Type:</div>
+                <div class="field-value">${data.bloodType || ''}</div>
+            </div>
+            <div class="field">
+                <div class="field-label">Eye Color:</div>
+                <div class="field-value">${data.eyeColor || ''}</div>
+            </div>
+            <div class="field">
+                <div class="field-label">Birthplace:</div>
+                <div class="field-value">${data.birthplace || ''}</div>
+            </div>
+            <div class="field">
+                <div class="field-label">Civil Status:</div>
+                <div class="field-value">${data.civilStatus || ''}</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>FAMILY INFORMATION</h3>
+            <div class="field">
+                <div class="field-label">Father's Name:</div>
+                <div class="field-value">${data.father || ''}</div>
+            </div>
+            <div class="field">
+                <div class="field-label">Mother's Name:</div>
+                <div class="field-value">${data.mother || ''}</div>
+            </div>
+            <div class="field">
+                <div class="field-label">Spouse's Name:</div>
+                <div class="field-value">${data.spouse || ''}</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>LICENSE INFORMATION</h3>
+            <div class="field">
+                <div class="field-label">License Type Applied For:</div>
+                <div class="field-value">${data.licenseType || ''}</div>
+            </div>
+            <div class="field">
+                <div class="field-label">Current License Number:</div>
+                <div class="field-value">${data.licenseNo || ''}</div>
+            </div>
+            <div class="field">
+                <div class="field-label">Type of Application:</div>
+                <div class="field-value">${data.applicationType || ''}</div>
+            </div>
+            <div class="field">
+                <div class="field-label">Education Level:</div>
+                <div class="field-value">${data.education || ''}</div>
+            </div>
+            <div class="field">
+                <div class="field-label">Training Type:</div>
+                <div class="field-value">${data.training || ''}</div>
+            </div>
+            <div class="field">
+                <div class="field-label">School/Instructor Name:</div>
+                <div class="field-value">${data.schoolName || data.instructorName || data.tesdaInstructor || ''}</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>VEHICLE CATEGORIES</h3>
+            ${vehicleCategoriesHTML}
+        </div>
+
+        <div class="section">
+            <h3>EMPLOYMENT & CONTACT</h3>
+            <div class="field">
+                <div class="field-label">Employer's Business Name:</div>
+                <div class="field-value">${data.employerName || ''}</div>
+            </div>
+            <div class="field">
+                <div class="field-label">Emergency Contact Person:</div>
+                <div class="field-value">${data.emergencyContact || ''}</div>
+            </div>
+            <div class="field">
+                <div class="field-label">Emergency Contact Address:</div>
+                <div class="field-value">${data.emergencyAddress || ''}</div>
+            </div>
+            <div class="field">
+                <div class="field-label">Emergency Contact Number:</div>
+                <div class="field-value">${data.emergencyPhone || ''}</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>ORGAN DONATION</h3>
+            <div class="field">
+                <div class="field-label">Organ Donor:</div>
+                <div class="field-value">${data.organDonor || ''}</div>
+            </div>
+            <div class="field">
+                <div class="field-label">Organs for Donation:</div>
+                <div class="checkbox-list">
+                    ${checkboxData.organs ? checkboxData.organs.map(organ => `<span class="checkbox-item">✓ ${organ}</span>`).join('') : 'None selected'}
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>DRIVING CONDITIONS</h3>
+            <div class="field">
+                <div class="field-label">Special Conditions:</div>
+                <div class="checkbox-list">
+                    ${checkboxData.condition1 ? '<span class="checkbox-item">✓ Wear Corrective Lenses</span>' : ''}
+                    ${checkboxData.condition2 ? '<span class="checkbox-item">✓ Drive Only with Special Equipment</span>' : ''}
+                    ${checkboxData.condition3 ? '<span class="checkbox-item">✓ Drive Customized Motor Vehicle Only</span>' : ''}
+                    ${checkboxData.condition4 ? '<span class="checkbox-item">✓ Daylight Driving Only</span>' : ''}
+                    ${checkboxData.condition5 ? '<span class="checkbox-item">✓ Hearing Aid Required</span>' : ''}
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>ADDITIONAL INFORMATION</h3>
+            <div class="field">
+                <div class="field-label">Previous Name:</div>
+                <div class="field-value">${data.previousName || ''}</div>
+            </div>
+            <div class="field">
+                <div class="field-label">Agency Code:</div>
+                <div class="field-value">${data.agencyCode || ''}</div>
+            </div>
+            <div class="field">
+                <div class="field-label">Issue Date:</div>
+                <div class="field-value">${data.issueDate || ''}</div>
+            </div>
+            <div class="field">
+                <div class="field-label">Expiry Date:</div>
+                <div class="field-value">${data.expiryDate || ''}</div>
+            </div>
+            <div class="field">
+                <div class="field-label">License Fee:</div>
+                <div class="field-value">${data.licenseFee || ''}</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>CERTIFICATION</h3>
+            <p><strong>APPLICANT'S CERTIFICATION:</strong><br>
+            I certify under penalty of perjury that the information given is true and correct.</p>
+            <br>
+            <div style="border-top: 1px solid #000; width: 300px; margin-top: 40px;">
+                PRINTED NAME AND SIGNATURE
+            </div>
+            <br><br>
+            <p><strong>FOR LTO USE ONLY:</strong><br>
+            I have carefully evaluated this application including supporting documents.</p>
+            <br>
+            <div style="border-top: 1px solid #000; width: 300px; margin-top: 40px;">
+                EVALUATOR NAME AND SIGNATURE
+            </div>
+        </div>
+
+        <script>
+            // Auto print when page loads
+            window.onload = function() {
+                window.print();
+            };
+        </script>
+    </body>
+    </html>
+`;
+
+// write to the new window and close document correctly
+printWindow.document.open();
+printWindow.document.write(printContent);
+printWindow.document.close();
+        }
+    </script>
